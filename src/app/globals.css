@@ -5,6 +5,12 @@
   --sand: #D8C7A5;
   --black: #171A18;
 
+  --emerald-rgb: 18, 60, 50;
+  --gold-rgb: 198, 161, 91;
+  --ivory-rgb: 250, 240, 231;
+  --sand-rgb: 216, 199, 165;
+  --black-rgb: 23, 26, 24;
+
   --background: var(--ivory);
   --foreground: var(--black);
 }

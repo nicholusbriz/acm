@@ -29,9 +29,22 @@ export function getCartTotal(): number {
   return getCart().reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
+export function updateCartQuantity(id: string, quantity: number) {
+  const cart = getCart()
+    .map((item) => (item.id === id ? { ...item, quantity } : item))
+    .filter((item) => item.quantity > 0);
+  window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  window.dispatchEvent(new Event(CART_EVENT));
+}
+
 export function removeFromCart(id: string) {
   const cart = getCart().filter((item) => item.id !== id);
   window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  window.dispatchEvent(new Event(CART_EVENT));
+}
+
+export function clearCart() {
+  window.localStorage.setItem(CART_KEY, JSON.stringify([]));
   window.dispatchEvent(new Event(CART_EVENT));
 }
 

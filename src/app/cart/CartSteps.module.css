@@ -1,0 +1,90 @@
+.steps {
+  background: var(--ivory);
+}
+
+.stepper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--black);
+  opacity: 0.55;
+  font-family: var(--font-inter), sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.step:hover:not(:disabled) {
+  opacity: 0.85;
+  background: rgba(var(--gold-rgb), 0.12);
+}
+
+.step:disabled {
+  cursor: default;
+}
+
+.stepActive {
+  opacity: 1;
+  background: rgba(var(--gold-rgb), 0.18);
+  color: var(--emerald);
+}
+
+.stepActive .stepIcon {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.stepIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--emerald);
+  transition: all 0.2s ease;
+}
+
+.stepLabel {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connector {
+  width: 40px;
+  height: 2px;
+  background: rgba(var(--gold-rgb), 0.35);
+  border-radius: 2px;
+}
+
+.connectorDone {
+  background: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .stepLabel {
+    display: none;
+  }
+
+  .step {
+    padding: 8px;
+  }
+
+  .connector {
+    width: 24px;
+  }
+}
