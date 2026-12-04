@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Categories from './Categories';
 import Products from './Products';
-import PromoBanner from './PromoBanner';
+import HeroOrbit from './HeroOrbit';
 import { getSelectedCategory } from '@/lib/categoryNav';
 
 export default function HomeCatalog() {
@@ -22,7 +22,7 @@ export default function HomeCatalog() {
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
       />
-      {selectedCategory === null && <PromoBanner />}
+      {selectedCategory === null && <HeroOrbit selectedCategory={selectedCategory} />}
       <Products selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
     </>
   );

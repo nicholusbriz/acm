@@ -3,26 +3,37 @@
   width: calc(100% - 32px);
   max-width: 1280px;
   margin: 12px auto;
-  min-height: 360px;
+  height: 360px;
   border-radius: 16px;
   overflow: hidden;
   display: flex;
 }
 
 .left {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
+  position: relative;
+  z-index: 2;
+  order: -1;
+  width: 52%;
+  flex: none;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px 24px 24px 40px;
+  background: linear-gradient(135deg, #123C32 0%, #0D2B23 100%);
+  overflow: hidden;
 }
 
 .right {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 1;
-  background: #C6A15B;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(160deg, #FAF0E7 0%, #EFE3D2 100%);
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .overlay {
@@ -33,17 +44,102 @@
 }
 
 .productImage {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: calc(100% - 72px);
+  object-fit: contain;
   object-position: center;
+  padding: 20px 32px 0;
+  filter: drop-shadow(0 18px 30px rgba(18, 60, 50, 0.22));
+}
+
+.orbitRing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: min(52vh, 400px);
+  height: min(52vh, 400px);
+  transform: translate(-50%, -50%);
+  border: 1.5px dashed rgba(198, 161, 91, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orbitSpin 26s linear infinite;
+}
+
+.orbitRing::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #C6A15B;
+  box-shadow: 0 0 0 5px rgba(198, 161, 91, 0.18);
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.priceLine {
+  font-size: 30px;
+  font-weight: 800;
+  color: #C6A15B;
+  font-family: var(--font-inter), sans-serif;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.wasPrice {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: line-through;
+}
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.addButton {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-inter), sans-serif;
+  letter-spacing: 0.4px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.addButton:hover {
+  background: #C6A15B;
+  border-color: #C6A15B;
+  color: #171A18;
 }
 
 .content {
   position: relative;
   z-index: 2;
   max-width: 520px;
-  padding: 28px 24px 28px 48px;
+  width: 100%;
+  min-width: 0;
 }
 
 .tag {
@@ -76,13 +172,14 @@
 }
 
 .headline {
-  font-size: clamp(34px, 5vw, 58px);
+  font-size: clamp(24px, 3vw, 36px);
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
   color: #fff;
   font-family: var(--font-poppins), sans-serif;
-  margin: 0 0 16px;
+  margin: 0 0 10px;
+  overflow-wrap: break-word;
 }
 
 .accentWord {
@@ -104,13 +201,14 @@
 }
 
 .productPanel {
-  position: absolute;
-  right: 48px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  transform: none;
   z-index: 3;
-  max-width: 280px;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   text-align: left;
+  margin-top: 18px;
 }
 
 .productCategory {
@@ -147,6 +245,7 @@
   color: #fff;
   font-family: var(--font-poppins), sans-serif;
   margin: 0 0 4px;
+  overflow-wrap: anywhere;
 }
 
 .productDesc {
@@ -155,6 +254,7 @@
   color: rgba(255, 255, 255, 0.75);
   font-family: var(--font-inter), sans-serif;
   margin: 0 0 6px;
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -216,7 +316,7 @@
 
 .dots {
   position: absolute;
-  bottom: 20px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
@@ -242,13 +342,24 @@
 
 @media (max-width: 768px) {
   .banner {
-    min-height: 260px;
+    height: 280px;
+    flex-direction: row;
+  }
+
+  .right {
+    min-height: 0;
+  }
+
+  .left {
+    width: 46%;
+    padding: 12px 12px 12px 14px;
   }
 
   .content {
-    max-width: 55%;
+    max-width: 100%;
     min-width: 0;
-    padding: 16px 8px 16px 16px;
+    padding: 0;
+    width: 100%;
   }
 
   .tag {
@@ -268,9 +379,50 @@
   }
 
   .headline {
-    font-size: 20px;
-    letter-spacing: -0.5px;
+    font-size: 17px;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+  }
+
+  .priceLine {
+    font-size: 17px;
     margin-bottom: 8px;
+  }
+
+  .subtext,
+  .productDesc,
+  .note {
+    display: none;
+  }
+
+  .wasPrice {
+    font-size: 11px;
+  }
+
+  .productImage {
+    height: calc(100% - 60px);
+    padding: 10px;
+  }
+
+  .orbitRing {
+    width: 90vw;
+    height: 90vw;
+    opacity: 0.4;
+  }
+
+  .panelActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .dealLink {
+    text-align: center;
+  }
+
+  .addButton {
+    width: 100%;
+    text-align: center;
   }
 
   .subtext {
@@ -284,11 +436,8 @@
   }
 
   .productPanel {
-    right: 10px;
-    top: auto;
-    bottom: 48px;
-    transform: none;
-    max-width: 42%;
+    max-width: 100%;
+    margin-top: 8px;
     text-align: left;
   }
 
@@ -327,13 +476,5 @@
     width: 32px;
     height: 32px;
     bottom: 12px;
-  }
-
-  .navLeft {
-    left: calc(50% - 40px);
-  }
-
-  .navRight {
-    left: calc(50% + 8px);
   }
 }

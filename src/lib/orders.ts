@@ -40,3 +40,9 @@ export function saveOrder(order: Order) {
   window.localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
   window.dispatchEvent(new Event(ORDERS_EVENT));
 }
+
+export function deleteOrder(orderNumber: string) {
+  const orders = getOrders().filter((o) => o.orderNumber !== orderNumber);
+  window.localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+  window.dispatchEvent(new Event(ORDERS_EVENT));
+}

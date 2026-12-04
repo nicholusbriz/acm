@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getOrders, type Order } from '@/lib/orders';
+import { getOrders, deleteOrder, type Order } from '@/lib/orders';
 import styles from './OrdersPage.module.css';
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   useEffect(() => {
     const refresh = () => setOrders(getOrders());
@@ -145,6 +146,22 @@ export default function OrdersPage() {
                           </p>
                         </div>
                       </div>
+
+                      <div className={styles.orderFooter}>
+                        <button
+                          type="button"
+                          className={styles.deleteButton}
+                          onClick={() => setPendingDelete(order.orderNumber)}
+                        >
+                          <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M10 11v6M14 11v6" />
+                          </svg>
+                          Delete order
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -153,6 +170,45 @@ export default function OrdersPage() {
           </div>
         )}
       </div>
+
+      {pendingDelete && (
+        <div className={styles.dialogOverlay} role="presentation" onClick={() => setPendingDelete(null)}>
+          <div
+            className={styles.dialog}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-order-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="delete-order-title" className={styles.dialogTitle}>
+              Delete order {pendingDelete}?
+            </h2>
+            <p className={styles.dialogText}>
+              This will permanently remove the order from your order history. This action cannot be undone.
+            </p>
+            <div className={styles.dialogActions}>
+              <button
+                type="button"
+                className={styles.dialogCancel}
+                onClick={() => setPendingDelete(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={styles.dialogDelete}
+                onClick={() => {
+                  deleteOrder(pendingDelete);
+                  setPendingDelete(null);
+                  setExpanded(null);
+                }}
+              >
+                Delete order
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
