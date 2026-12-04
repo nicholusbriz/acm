@@ -161,6 +161,13 @@ export default function Header() {
                 >
                   Register
                 </Link>
+                <Link
+                  href="/orders"
+                  className={styles.dropdownItem}
+                  onClick={() => setIsAccountOpen(false)}
+                >
+                  My Orders
+                </Link>
               </div>
             </div>
 

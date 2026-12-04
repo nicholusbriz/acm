@@ -24,7 +24,10 @@ export default function OrderComplete({ orderNumber }: OrderCompleteProps) {
             <strong>{orderNumber}</strong>.
           </p>
           <div className={styles.successActions}>
-            <Link href="/products" className={styles.continueButton}>
+            <Link href="/orders" className={styles.continueButton}>
+              View my orders
+            </Link>
+            <Link href="/products" className={styles.backLink}>
               Continue shopping
             </Link>
             <Link href="/" className={styles.backLink}>

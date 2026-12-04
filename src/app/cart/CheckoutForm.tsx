@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { clearCart, getCart, getCartTotal, type CartItem } from '@/lib/cart';
+import { saveOrder } from '@/lib/orders';
 import styles from './CheckoutForm.module.css';
 
 export default function CheckoutForm({
@@ -35,8 +36,30 @@ export default function CheckoutForm({
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    clearCart();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const orderItems = getCart();
     const number = `AC-${Date.now().toString(36).toUpperCase()}`;
+
+    saveOrder({
+      orderNumber: number,
+      items: orderItems,
+      total,
+      itemCount,
+      createdAt: new Date().toISOString(),
+      status: 'Processing',
+      customer: {
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        phone: String(data.get('phone') ?? ''),
+        address: String(data.get('address') ?? ''),
+        city: String(data.get('city') ?? ''),
+        country: String(data.get('country') ?? ''),
+        payment: String(data.get('payment') ?? 'card'),
+      },
+    });
+
+    clearCart();
     if (onComplete) {
       onComplete(number);
       return;
@@ -63,7 +86,10 @@ export default function CheckoutForm({
               <strong>{orderNumber}</strong>.
             </p>
             <div className={styles.successActions}>
-              <Link href="/products" className={styles.continueButton}>
+              <Link href="/orders" className={styles.continueButton}>
+                View my orders
+              </Link>
+              <Link href="/products" className={styles.backLink}>
                 Continue shopping
               </Link>
               <Link href="/" className={styles.backLink}>

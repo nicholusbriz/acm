@@ -57,9 +57,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             <p className={styles.category}>{product.category.name}</p>
           )}
           <h3 className={styles.name}>{product.name}</h3>
-          {product.description && (
-            <p className={styles.description}>{product.description}</p>
-          )}
           <div className={styles.priceRow}>
             <span className={styles.price}>${product.price.toFixed(2)}</span>
             {product.compare_at_price && (
